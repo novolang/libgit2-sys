@@ -73,7 +73,7 @@ use libgit2
 
 fn main() [io, ffi]
     // Nothing else in the library may be called before this.
-    let _ = libgit2.git_libgit2_init()
+    libgit2.git_libgit2_init()
     let repo_slot = ptr.alloc_word()
     let head_slot = ptr.alloc_word()
     let commit_slot = ptr.alloc_word()
@@ -85,11 +85,11 @@ fn main() [io, ffi]
     let repo = ptr.read_word(repo_slot)
 
     // HEAD resolves to a reference, and the reference to an identifier.
-    let _ = libgit2.git_repository_head(head_slot, repo)
+    libgit2.git_repository_head(head_slot, repo)
     let head = ptr.read_word(head_slot)
     println("on " + ptr.read_str(libgit2.git_reference_shorthand(head)))
 
-    let _ = libgit2.git_commit_lookup(commit_slot, repo, libgit2.git_reference_target(head))
+    libgit2.git_commit_lookup(commit_slot, repo, libgit2.git_reference_target(head))
     let commit = ptr.read_word(commit_slot)
     println(ptr.read_str(libgit2.git_commit_summary(commit)))
 

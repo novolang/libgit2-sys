@@ -1,6 +1,6 @@
 [package]
 name        = "libgit2-sys"
-version     = "0.1.2"
+version     = "0.1.3"
 description = "Bindings over libgit2: the repository, the references, the object identifiers, the commits, the trees, the blobs, the revision walk and the error reporting, one declaration per C entry point."
 license     = "Apache-2.0"
 
