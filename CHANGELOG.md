@@ -9,6 +9,8 @@ with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
 The README example calls `git_libgit2_init`, `git_repository_head` and `git_commit_lookup` without a binding.  The closing `git_libgit2_shutdown` keeps `let _ =`, because it is the last expression of `main`, which declares no return type.  No declaration changed.
 
+The manifest declares `host_only = true`: the package binds a C library of the host, so a project at the embedded tier does not hold it.  No declaration changed.
+
 ## 0.1.2 — 2026-11-03
 
 This release requires novo 0.23.0 or later.
